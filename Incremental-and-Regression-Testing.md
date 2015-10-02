@@ -9,7 +9,7 @@ Defect # | Description | Severity | How To Correct
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
-1 | User inputs correct username and password, clicking (login) quickly could generate two windows of the Main UI. Found by checking if new window existed. | 2 | Made the Main UI class static only one will exist.
+1 | User inputs correct username and password, clicking (login) quickly could generate two windows of the Main UI. Found by checking if new window existed. | 2 | Made the Main UI class static so only one will exist.
 
 ***
 
