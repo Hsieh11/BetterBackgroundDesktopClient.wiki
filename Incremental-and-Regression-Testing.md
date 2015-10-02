@@ -5,6 +5,8 @@
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | Application should not crash if empty string is parsed. | 1 | Create a check to see if string is empty before parsing it.
+2 | When dynamically creating buttons on the MainUI. Too many buttons would make it so the buttons would appear off the visible part of the UI. | 2 | Created scroll bar to view more channels.
+3 | Current channels selected toggled quickly will send too many request for the User Handler in a timely fashion. | 3 | Wait a few seconds before sending our changes to the User Handler.
 
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
