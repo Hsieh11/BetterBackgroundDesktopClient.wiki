@@ -33,4 +33,4 @@ Defect # | Description | Severity | How To Correct
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
-1 | Using an observer for the login callback causes the unit tests to pass before results are returned | 3 | Make sure that the observer contains the value of the call before making any assertions on it during testing
+1 | Using an observer for the login callback causes the unit tests to pass before results are returned | 3 | Make sure that the observer contains a valid value before making any assertions on it during testing
