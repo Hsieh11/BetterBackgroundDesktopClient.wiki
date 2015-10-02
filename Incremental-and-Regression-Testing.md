@@ -36,3 +36,4 @@ Defect # | Description | Severity | How To Correct
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | Using an observer for the login callback causes the unit tests to pass before results are evaluated | 3 | Make sure that the observer contains a valid value before making any assertions on it during testing
+2 | After reconnecting, a user that lost internet access should be automatically logged in | 3 | Add a check to UserHandler that notifies the GUI to bypass user login after reconnect is made
