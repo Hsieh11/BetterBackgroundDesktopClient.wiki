@@ -28,7 +28,9 @@ Defect # | Description | Severity | How To Correct
 ### Incremental Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
+1 | When logging into an existing account using the UserHandler class there is a call being made through the ddp client to perform the 'login' operation and we don't know whether it succeeds or fails from the Desktop Client. | 2 | Have a callback listener to determine whether or not the operation was successful
 
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
+1 | Using an observer for the login callback causes the unit tests to pass before results are returned | 3 | Make sure that the observer contains the value of the call before making any assertions on it during testing
