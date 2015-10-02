@@ -29,6 +29,7 @@ Defect # | Description | Severity | How To Correct
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | When logging into an existing account using the UserHandler class there is a call being made through the ddp client to perform the 'login' operation and we don't know whether it succeeds or fails from the Desktop Client. | 2 | Have a callback listener to determine whether or not the operation was successful
+2 | Client should not continue attempting to reconnect after a number of failed attempts | 3 | Implement a counter for connection attempts and provide feedback to user after a number of failed attempts
 
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
