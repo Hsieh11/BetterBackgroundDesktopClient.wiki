@@ -24,6 +24,7 @@ Defect # | Description | Severity | How To Correct
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | When the ImageDownloader is passed a faulty URL, the Background manager would throw an error when trying to switch to that background that was supposedly downloaded | 1 | Use various try catches and return a string based on if the Image was successfully downloaded or not. 
+2 | When the WallpaperCycler grabs a image with an improper name or filepath it changes the background to black | 1 | Add a check to the filepath to make sure the file is valid 
 
 ***
 
