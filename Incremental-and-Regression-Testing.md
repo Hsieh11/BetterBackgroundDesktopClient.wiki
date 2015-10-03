@@ -20,11 +20,12 @@ Defect # | Description | Severity | How To Correct
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | When downloading the image and naming it with ImageDownloader using the naming scheme "BetterBackground" + count caused the folder to be very confusing and cut off the .jpg, .png, etc file names | 1 | Parse the string of the url and just make the image name the string after the last "/" so users know what the name is
+2 | When trying to download an image past the cache limit sometimes the wrong image would be removed | 2 | Use an arraylist to remove the oldest image
 
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
-1 | When the ImageDownloader is passed a faulty URL, the Background manager would throw an error when trying to switch to that background that was supposedly downloaded | 1 | Use various try catches and return a string based on if the Image was successfully downloaded or not. 
+1 | When the ImageDownloader is passed a faulty URL, the Background manager would throw an error when trying to switch to that background that was supposedly downloaded | 1 | Use various try catches and return a string based on if the Image was successfully downloaded or not in the ImageDownloader. 
 2 | When the WallpaperCycler grabs a image with an improper name or filepath it changes the background to black | 1 | Add a check to the filepath to make sure the file is valid 
 
 ***
