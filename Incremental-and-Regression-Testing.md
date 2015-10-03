@@ -21,6 +21,7 @@ Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | When downloading the image and naming it with ImageDownloader using the naming scheme "BetterBackground" + count caused the folder to be very confusing and cut off the .jpg, .png, etc file names | 1 | Parse the string of the url and just make the image name the string after the last "/" so users know what the name is
 2 | When trying to download an image past the cache limit sometimes the wrong image would be removed | 2 | Use an arraylist to remove the oldest image
+3 | Sometimes it would take a while for the ImageDownloader to download the intial cache amount of files so the wallpaper would not change for a while | 3 | Start the wallpaperChanger thread after the first wallpaper is downloaded
 
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
