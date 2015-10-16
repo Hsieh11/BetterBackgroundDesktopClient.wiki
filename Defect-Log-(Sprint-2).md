@@ -3,7 +3,7 @@
 ID | Modules Interacting | Defect | Solution | Severity
 --- | --- | --- | --- | ---
 1 | GUI - UserHandler | Server responses for log in and channel information was shared in an observer. Observer would trigger if response was received for either. | Individual listeners were added for each type of response we would receive from the server. | 2
-2 | GUI - UserHandler | The state of the observer being used for the login call to meteor would not reflect a failed log in. Only a successful call triggers a state change. This means that the GUI would hang when the call to log in failed. | Using onResult for the ddp listener allows the UserHandler to notify the GUI if the log in succeeded or failed.
+2 | GUI - UserHandler | The state of the observer being used for the login call to meteor would not reflect a failed log in. Only a successful call triggers a state change. This means that the GUI would hang when the call to log in failed. | Using onResult for the ddp listener allows the UserHandler to notify the GUI if the log in succeeded or failed. | 1
 
 ## Code Inspection Defects
 ID | Inefficient/Bad code | Solution | Severity
