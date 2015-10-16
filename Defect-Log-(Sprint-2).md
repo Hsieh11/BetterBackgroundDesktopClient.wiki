@@ -12,7 +12,7 @@ ID | Inefficient/Bad code | Solution | Severity
 1 | Server responses for log in & channel information was shared in an observer. Observer would trigger if response was received for either.  | Individual listeners were added for each type of response we would receive from the server. | 2
 2 | The LoginUI & listeners were stored in the same function. In turn they would both be created in the same call. | Separated the code to create the UI so individual properties could be read more easily/testing was simplified for each piece. | 3
 3 | A ddp client observer is being used to subscribe and call methods from the meteor server. After making a call or subscribe Thread.sleep was being used. If the call took longer than expected then the results wouldn't be returned yet. | Added a listener to the update method of the Observer so that we are notified when the state of the observer has changed. | 2
-4 | onResult with the ddp client listener was being used for the subscribe to "myChannels" instead of using an observer. After results were retrieved from Meteor, if the user subscribed to new channels the UserHandler would not be notified of the changes.
+4 | onResult with the ddp client listener was being used for the subscribe to "myChannels" instead of using an observer. After results were retrieved from Meteor, if the user subscribed to new channels the UserHandler would not be notified of the changes. | Using an observer in combination with a listener allows the UserHandler to be notified with the state of the observer has changed. Specifically the "myChannels" collection update for this code. | 2
 
 ## Unit Testing
 
@@ -21,4 +21,5 @@ ID | Module - Test| Input | Output | Severity
 1 | GUI - Close application to System Tray | User pressing the ‘x’ on the top left of the window. | Expect application to close. An icon appears in the System Tray to represent it. | 2
 2 | GUI - Close application from System Tray | User right clicks the icon in the System Tray. Menu appears. User selects ‘close app’. | The application will shut down. | 3
 3 | GUI - Open application from System Tray | User right clicks the icon in the System Tray. Menu Appears. User selects ‘close app’. | The application will appear, and resume interactions as normal. | 1
-4 | GUI - UserHandler | User clicks login. Strings are check against server. | If the username/password are incorrect the user must try again. If the username/password are correct, we open the MainUI. | 1
+4 | GUI - UserHandler | User clicks login. Strings are checked against the server. | If the username/password are incorrect the user must try again. If the username/password are correct, we open the MainUI. | 1
+5 | GUI - UserHandler | User opens GUI with no internet connection. | 20 attempts to connect are made before returning an error. | 2
