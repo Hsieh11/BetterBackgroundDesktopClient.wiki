@@ -3,7 +3,8 @@
 ID | Modules Interacting | Defect | Solution | Severity
 --- | --- | --- | --- | ---
 1 | GUI - UserHandler | Server responses for log in and channel information was shared in an observer. Observer would trigger if response was received for either. | Individual listeners were added for each type of response we would receive from the server. | 2
-2 | GUI - UserHandler | The state of the observer being used for the login call to meteor would not reflect a failed log in. Only a successful call triggers a state change. This means that the GUI would hang when the call to log in failed. | Using onResult for the ddp listener allows the UserHandler to notify the GUI if the log in succeeded or failed. | 1
+2 | GUI - UserHandler | The state of the observer being used for the login call to meteor would not reflect a failed log in. Only a successful call triggers a state change. This means that the GUI would hang when the call to log in failed. | Overriding the onResult method for the ddp client listener allows the UserHandler to notify the GUI if the log in succeeded or failed. | 1
+3 | GUI - UserHandler | Standard non-togglable buttons were used for the GUI. Each time a channel button was pressed it would subscribe to the channel instead of subscribe and unsubscribe. This means that the channels were unable to be turned off | Changing to toggle-able buttons results in subscribe and unsubscribe from the selected channels | 3
 
 ## Code Inspection Defects
 ID | Inefficient/Bad code | Solution | Severity
@@ -11,6 +12,7 @@ ID | Inefficient/Bad code | Solution | Severity
 1 | Server responses for log in & channel information was shared in an observer. Observer would trigger if response was received for either.  | Individual listeners were added for each type of response we would receive from the server. | 2
 2 | The LoginUI & listeners were stored in the same function. In turn they would both be created in the same call. | Separated the code to create the UI so individual properties could be read more easily/testing was simplified for each piece. | 3
 3 | A ddp client observer is being used to subscribe and call methods from the meteor server. After making a call or subscribe Thread.sleep was being used. If the call took longer than expected then the results wouldn't be returned yet. | Added a listener to the update method of the Observer so that we are notified when the state of the observer has changed. | 2
+4 | onResult with the ddp client listener was being used for the subscribe to "myChannels" instead of using an observer. After results were retrieved from Meteor, if the user subscribed to new channels the UserHandler would not be notified of the changes.
 
 ## Unit Testing
 
