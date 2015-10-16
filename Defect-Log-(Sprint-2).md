@@ -5,6 +5,7 @@ ID | Modules Interacting | Defect | Solution | Severity
 1 | GUI - UserHandler | Server responses for log in and channel information was shared in an observer. Observer would trigger if response was received for either. | Individual listeners were added for each type of response we would receive from the server. | 2
 2 | GUI - UserHandler | The state of the observer being used for the login call to meteor would not reflect a failed log in. Only a successful call triggers a state change. This means that the GUI would hang when the call to log in failed. | Overriding the onResult method for the ddp client listener allows the UserHandler to notify the GUI if the log in succeeded or failed. | 1
 3 | GUI - UserHandler | Standard non-toggle-able buttons were used for the GUI. Each time a channel button was pressed it would subscribe to the channel instead of subscribe and unsubscribe. This means that the channels were unable to be turned off | Changing to toggle-able buttons results in subscribe and unsubscribe from the selected channels | 3
+4 | GUI - UserHandler | Subscribing to "myChannels" from Meteor was being called by the GUI when it needed the information. This meant that it had to wait for the call to be made and the result to be returned. | Instead of being called by GUI, the UserHandler makes the call immediately after logging in successfully. This allows for the "myChannel" information to be readily available. | 3
 
 ## Code Inspection Defects
 ID | Inefficient/Bad code | Solution | Severity
