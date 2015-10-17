@@ -7,6 +7,7 @@ ID | Modules Interacting | Defect | Solution | Severity
 3 | GUI - UserHandler | Standard non-toggle-able buttons were used for the GUI. Each time a channel button was pressed it would subscribe to the channel instead of subscribe and unsubscribe. This means that the channels were unable to be turned off | Changing to toggle-able buttons results in subscribe and unsubscribe from the selected channels | 3
 4 | GUI - UserHandler | Subscribing to "myChannels" from Meteor was being called by the GUI when it needed the information. This meant that it had to wait for the call to be made and the result to be returned. | Instead of being called by GUI, the UserHandler makes the call immediately after logging in successfully. This allows for the "myChannel" information to be readily available. | 3
 5 | BackGroundManager-ImageDownloader | If the ImageDownloader is passed a URL which results in a 403 error it hangs and changes the background to black | Use a try catch block to catch the 403 error and make the image downloader download the next image instead of this one | 2
+6 | BackGroundManager-ImageDownloader | If the ImageDownloader is passed a URL yet the internet connection falters the BackGroundManager will hang and sometimes crash | Add a catch exception and try the image twice more before trying to move and download the next one. Should the internet connection remain down the Background Manager will reach the end of the available pictures and wait. | 1
 
 ## Code Inspection Defects
 ID | Inefficient/Bad code | Solution | Severity
