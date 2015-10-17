@@ -28,3 +28,7 @@ ID | Module - Test| Input | Output | Severity
 3 | GUI - Open application from System Tray | User right clicks the icon in the System Tray. Menu Appears. User selects ‘close app’. | The application will appear, and resume interactions as normal. | 1
 4 | GUI - UserHandler | User clicks login. Strings are checked against the server. | If the username/password are incorrect the user must try again. If the username/password are correct, we open the MainUI. | 1
 5 | GUI - UserHandler | User opens GUI with no internet connection. | 20 attempts to connect are made before returning an error. | 2
+6 | BackgroundManager - newChannel | DDP creates a new channel and passes a new array of 64 urls | The app successfully gets the urls and the name of the channel and starts to change the wallpapers| 1
+7 | BackgroundManager - passURLS | A method calls passURLs to the BackgroundManager | The BackgroundManager adds the 64 new URLS to the existing URLs and downloads them succesfully | 1
+8 | BackgroundManager - wallpaperCycler | The wallpapercycler is given 5 URLs with different types of addresses | The wallpaper cycler downloads and cycles through them.
+9 | BackgroundManager -BackgroundManagerTest | A BackgroundManager object is created and the methods newChannel, startWallpaperCycler(), and passURLs() are called | A new channel with images is created and the program is started. The wallpapers later passed are also successfully shown | 1
