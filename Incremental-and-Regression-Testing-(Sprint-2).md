@@ -1,17 +1,19 @@
 # Desktop Client Modules and Tests
 
-## Module: DesktopGUI
+## Module: DesktopGUI Component: Login
 ### Incremental Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
-1 | Application should not crash if empty string is parsed. | 1 | Create a check to see if string is empty before parsing it.
-2 | When dynamically creating buttons on the MainUI. Too many buttons would make it so the buttons would appear off the visible part of the UI. | 2 | Created scroll bar to view more channels.
-3 | Current channels selected toggled quickly will send too many request for the User Handler in a timely fashion. | 3 | Wait a few seconds before sending our changes to the User Handler.
+1 | Username and password entered by user should receive an authentication by server. If exception is thrown due to inability to connect user, there is no output. | 2 | Place update of connection status in GUI regardless of connected or not. The more important update is if connection is thrown, so user can try again.
+2 | Server is successfully connected to, but a response is never heard. (I.E. network connection timeout after sending request, so response is never heard). | 1 | Set timer for response. If it expires inform the user.
+3 | UserHandler is created but response is never heard. User is informed. In this scenario GUI is updated, but the listener is still active. If a late response is heard the listener will trigger leading to the possibility of the listener being called multiple times.| 2 | Track which request was sent. If it is heard after timer expires, ignore it.
 
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
-1 | User inputs correct username and password, clicking (login) quickly could generate two windows of the Main UI. Found by checking if new window existed. | 2 | Made the Main UI class static so only one will exist.
+1 | No updates to GUI if connection failed. This is because the server activates the listener. The listener makes an update to the label on the GUI. | 3 | Add function to update GUI if an exception is thrown. Listener never needs to be triggered. Check if update was actually made.
+1 | UserHandler is never created and instead throws exception it cannot connect. User has no way to recreate the object that connects to server. | 1 | When the user presses “Login” we always check if the UserHandler is created, if not try to recreate it.
+2-3 |Response is never heard. GUI must update and listener must be disabled for that request. If listener is heard before GUI updates, GUI will still attempt to update. This will create an error since the Login window no longer exist. | 3 | Disable listener before updating GUI. Check if Login window exist before update. We must ensure the order of disabling/updating is robust.
 
 ***
 
