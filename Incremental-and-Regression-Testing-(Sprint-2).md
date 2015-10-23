@@ -29,4 +29,4 @@ Defect # | Description | Severity | How To Correct
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | Using an observer and listener on the observer for state changes causes unit tests to pass without checking asserts | 3 | Mock ddp client state changes so that there are no async calls.
-2 | After adding a listener to the observer for state changes, the methods called by the state change listener were sometimes incorrect because of improper classification of the event that occurred. | 2 | Add more strict criteria so that the proper methods are called when the state change listener is triggered.
+2 | After adding a listener to the observer for state changes, the methods called by the state change listener were sometimes incorrect because of improper classification of the event that occurred. | 1 | Add more strict criteria so that the proper methods are called when the state change listener is triggered.
