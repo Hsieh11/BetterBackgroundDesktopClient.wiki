@@ -22,7 +22,7 @@ Defect # | Description | Severity | How To Correct
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
 1 | Checks were being done on the channels collection to see if the size of the collection changed. If there was a change then it updated the background manager. However, if there was a change and the size didn't change, then no update would occur (add one channel and remove another) | 2 | Store a copy of the collection in the UserHandler and check equality against the channels collection in the observer to see if any changes were made.
-2 | Periodic checks were done to see if the state of the observer was still connected. If a change occurred between checks then it wasn't made known until the next check was performed. | 3 | Add a listener that triggers on state change of the object. Following, added methods to check if the state change was caused by a disconnect.
+2 | Periodic checks were done to see if the state of the observer was connected. If a disconnect occurred between checks then it wasn't made known until the next check was performed. | 3 | Add a listener that triggers on state change of the observer. Following, added methods to check if the state change was caused by a disconnect.
 3 | After subscribing to Meteor channels, the client retrieved the channel collection from the observer. However, if the user was not subscribed to any channels then it caused the code to stop execution. | 1 | Add a check to ensure that the "channels" key exists in the observer collection before trying to retrieve the contents.
 
 ### Regression Testing
