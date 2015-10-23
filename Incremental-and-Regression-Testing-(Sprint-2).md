@@ -28,5 +28,5 @@ Defect # | Description | Severity | How To Correct
 ### Regression Testing
 Defect # | Description | Severity | How To Correct
 --- | --- | --- | --- 
-1 | Using an observer for the login callback causes the unit tests to pass before results are evaluated | 3 | Make sure that the observer contains a valid value before making any assertions on it during testing
-2 | After reconnecting, a user that lost internet access should be automatically logged in | 3 | Add a check to UserHandler that can tell when attempting to reconnect so that the client knows to log in the user
+1 | Using an observer and listener on the observer for state changes causes unit tests to pass without checking asserts | 3 | Mock ddp client state changes so that there are no async calls.
+2 | After adding a listener to the observer for state changes, the methods called by the state change listener were sometimes incorrect because of improper classification of the state change that occurred. | 2 | Add more strict criteria so that the proper methods are called when the state change listener is triggered.
