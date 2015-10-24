@@ -18,7 +18,18 @@ Defect # | Description | Severity | How To Correct
 ***
 
 ## Module: BackgroundManager
+##Incremental Testing
+Defect # | Description | Severity | How To Correct
+--- | --- | --- | --- 
+1 | Because of how the DDP Client/UserHandler will be passing urls to the wallpaper changer, the current method of appending the urls being sent with passURLS() to the end of the current array of urls will result in duplicate wallpapers being shown| 3 | Instead of just appending the variable holding the arrays just reset the variable with what is being passed.
+2 | Some urls that were passed through tests had a filetype of ".gif" which would cause the wallpaper to be displayed very awkwardly or not at all due to the nature of the image| 2 | Added a test case where if the picture is not a jpeg or a png then move onto the next picture 
 
+###Regression Testing
+Defect # | Description | Severity | How To Correct
+--- | --- | --- | --- 
+1 | Foldertest would only check to see if the folder was correctly made by seeing if there existed a file named "BetterBackground". It would not check to see if there was anything in that folder hence catching an error from the previous round of testing where the folder still had leftover images in it. | 3 | Add a check to see if there are any existing files in the filepath pointing to the folder. 
+2 | If the folder in the test Foldertest did exist then the call to delete it, therefore deleting everything in the folder, went unchecked while an error would be thrown, more often than not it was related to the permissions of the folder. The error to delete it would not impact the program but it impacts the size of the folder. | 2 | Add a check to see if the program has the correct permissions and also to see if the folder was in fact being deleted
+3 | On the occasion that a wallpaper was skipped the variable that counted gave no indication that a variable was skipped, it only kept track of where it was in the array of urls. This makes finding out how many wallpapers were skipped hard to keep track of | 3 | Add two more variables keeping track of how many images succeed and how many failed and add the check at the end to add both together and make sure they add up to the count variable. 
 ## Module: DDP Client/UserHandler
 ### Incremental Testing
 Defect # | Description | Severity | How To Correct
