@@ -1,7 +1,4 @@
-BetterBackground
-Circle CI
-
-Build instructions
+# Build instructions. How to run the project.
 
 Install Meteor, and then:
 
@@ -20,6 +17,8 @@ Now you should be able to run the server correctly with meteor, but without the 
 Run tests
 
 The test suite uses both xolvio:cucumber and sanjo:jasmine packages. They can be run in CI mode by running ./run_tests.sh.
+
+To run the desktop portion of the application navigate to src/com/BetterBackground/gui/Initialize.java and run the file as a Java Application.
 
 # Defect Log
 
